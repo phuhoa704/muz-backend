@@ -30,12 +30,11 @@ export class AuthService {
     async authenticate(signinParams: Authenticate): Promise<ResponseDto> {
         const user = await this.validateUser(signinParams.email);
         if (!user) throw new UnauthorizedException();
-
         const matchPassword = bcrypt.compareSync(signinParams.password, user.password);
         if (!matchPassword) {
             return {
                 errorCode: 400,
-                data: '',
+                data: null,
                 message: 'Password is incorrect'
             }
         }

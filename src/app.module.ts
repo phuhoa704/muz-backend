@@ -11,11 +11,12 @@ import 'dotenv/config'
 @Module({
   imports: [TypeOrmModule.forRoot({
     type: 'postgres',
-    host: process.env.DATABASE_HOST,
-    port: +process.env.DATABASE_PORT,
-    username: process.env.USERNAME_DATABASE,
-    password: process.env.PASSWORD_DATABASE,
-    database: process.env.DATABASE_NAME,
+    // host: process.env.DATABASE_HOST,
+    // port: +process.env.DATABASE_PORT,
+    // username: process.env.USERNAME_DATABASE,
+    // password: process.env.PASSWORD_DATABASE,
+    // database: process.env.DATABASE_NAME,
+    url: process.env.DATABASE_URL,
     autoLoadEntities: true,
     entities: [__dirname + '/**/*.entity{.ts,.js}'],
     synchronize: true,
